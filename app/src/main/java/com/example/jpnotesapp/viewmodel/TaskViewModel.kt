@@ -8,11 +8,14 @@ import androidx.lifecycle.viewModelScope
 import com.example.jpnotesapp.data.room.database.TaskDataBase
 import com.example.jpnotesapp.data.room.database.TaskItem
 import com.example.jpnotesapp.repository.TaskRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class TaskViewModel(private val repository: TaskRepository): ViewModel() {
+@HiltViewModel
+class TaskViewModel @Inject constructor(private val repository: TaskRepository): ViewModel() {
 
     val allTasks = repository.getAllTasks().stateIn(
         scope = viewModelScope,

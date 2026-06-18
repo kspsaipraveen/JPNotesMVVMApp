@@ -44,17 +44,19 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.jpnotesapp.R
 import com.example.jpnotesapp.data.room.database.TaskItem
 import com.example.jpnotesapp.ui.theme.Content
 import com.example.jpnotesapp.ui.theme.Text
 import com.example.jpnotesapp.ui.theme.Theme
 import com.example.jpnotesapp.viewmodel.TaskViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 
 //@Preview(showBackground = true, showSystemUi = true)
 @Composable
 //fun TaskScreen(){
-fun TaskScreen(viewModel: TaskViewModel) {
+fun TaskScreen(viewModel: TaskViewModel = hiltViewModel()) {
 
     var taskToEdit by remember { mutableStateOf<TaskItem?>(null) }
     var showEditDialog by remember { mutableStateOf(false) }

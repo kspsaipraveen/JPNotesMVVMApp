@@ -18,34 +18,36 @@ import com.example.jpnotesapp.ui.screens.TaskScreen
 import com.example.jpnotesapp.ui.theme.JPNotesAppTheme
 import com.example.jpnotesapp.viewmodel.TaskViewModel
 import com.example.jpnotesapp.viewmodel.TaskViewModelFactory
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private lateinit var taskViewModel: TaskViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // 1. create database object
-
-        val database = TaskDataBase.getDatabase(this)
-
-        // 2. create repo with db
-
-        val repository = TaskRepository(database.taskDao)
-
-        // 3. create view model factory
-
-        val factory = TaskViewModelFactory(repository)
-
-        // 4. create view model
-        val viewModel = ViewModelProvider(
-                this,
-                factory,
-        )[TaskViewModel::class.java]
+//
+//        val database = TaskDataBase.getDatabase(this)
+//
+//        // 2. create repo with db
+//
+//        val repository = TaskRepository(database.taskDao)
+//
+//        // 3. create view model factory
+//
+//        val factory = TaskViewModelFactory(repository)
+//
+//        // 4. create view model
+//        val viewModel = ViewModelProvider(
+//                this,
+//                factory,
+//        )[TaskViewModel::class.java]
 
         enableEdgeToEdge()
         setContent {
             JPNotesAppTheme {
-               TaskScreen(viewModel)
+               TaskScreen()
             }
         }
     }

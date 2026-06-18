@@ -89,12 +89,6 @@ onCheckClick: (Boolean) -> Unit
                 IconButton(
                     onClick = {
                         onEditClick()
-                        if(task.isDone) {
-                            Toast.makeText(context, "Edit false", Toast.LENGTH_SHORT).show()
-                        } else{
-                            Toast.makeText(context, "Edit true", Toast.LENGTH_SHORT).show()
-
-                        }
                     },
                     enabled = if (task.isDone) false else true
                 ) {

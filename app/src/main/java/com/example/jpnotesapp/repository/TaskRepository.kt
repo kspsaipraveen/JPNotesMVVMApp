@@ -4,9 +4,10 @@ import com.example.jpnotesapp.data.room.database.TaskDAO
 import com.example.jpnotesapp.data.room.database.TaskDataBase
 import com.example.jpnotesapp.data.room.database.TaskItem
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
 
-class TaskRepository(private val dao: TaskDAO) {
+class TaskRepository @Inject  constructor(private val dao: TaskDAO) {
 
 
     fun getAllTasks(): Flow<List<TaskItem>> {
